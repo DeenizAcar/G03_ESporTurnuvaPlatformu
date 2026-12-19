@@ -17,9 +17,9 @@ $secili = eski($form, 'rol', $duzenle['rol'] ?? 'Yedek');
     <tbody>
     <?php foreach ($oyuncular as $o): ?>
         <tr>
-            <td><?= e($o['kullanici_adi']) ?></td><td><?= e("{$o['ad']} {$o['soyad']}") ?></td>
-            <td><?= tarih($o['dogum_tarihi']) ?></td><td><?= e($o['rol']) ?></td>
-            <td><?= $o['takim_adi'] ? e($o['takim_adi']) : '<span class="soluk">Serbest</span>' ?></td>
+            <td><strong><?= e($o['kullanici_adi']) ?></strong></td><td><?= e("{$o['ad']} {$o['soyad']}") ?></td>
+            <td><?= tarih($o['dogum_tarihi']) ?></td><td><span class="rol <?= e($o['rol']) ?>"><?= e($o['rol']) ?></span></td>
+            <td><?= takim($o['takim_adi']) ?></td>
             <td class="islemler"><a class="dugme ikincil" href="oyuncular.php?duzenle=<?= $o['oyuncu_id'] ?>#form">Düzenle</a>
                 <?= silDugmesi('oyuncu_sil', 'oyuncular.php', ['oyuncu_id' => $o['oyuncu_id']],
                     "\"{$o['kullanici_adi']}\" ({$o['ad']} {$o['soyad']}) ve transfer geçmişi silinecek. Oyuncunun adı arşive yazılacak.") ?></td>

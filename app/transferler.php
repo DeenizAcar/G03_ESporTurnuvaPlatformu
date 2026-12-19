@@ -26,13 +26,16 @@ $takimlar = cagir('sp_takim_listele');
 </form>
 
 <h2>Transfer geçmişi</h2>
-<div class="tablo"><table>
-    <thead><tr><th>Tarih</th><th>Oyuncu</th><th>Eski takım</th><th>Yeni takım</th><th class="sayi">Ücret</th></tr></thead>
-    <tbody>
+<div class="akis">
     <?php foreach ($transferler as $t): ?>
-        <tr><td><?= tarih($t['transfer_tarihi'], true) ?></td><td><?= e($t['kullanici_adi']) ?></td>
-            <td><?= e($t['eski_takim'] ?? '—') ?></td><td><?= e($t['yeni_takim'] ?? '—') ?></td><td class="sayi"><?= para($t['ucret']) ?></td></tr>
+    <article class="transfer">
+        <span class="tarih soluk"><?= tarih($t['transfer_tarihi']) ?></span>
+        <b><?= e($t['kullanici_adi']) ?></b>
+        <?= takim($t['eski_takim']) ?>
+        <span class="ok" aria-label="yeni takım">→</span>
+        <?= takim($t['yeni_takim']) ?>
+        <span class="odul"><?= $t['ucret'] > 0 ? para($t['ucret']) : 'Bedelsiz' ?></span>
+    </article>
     <?php endforeach ?>
-    </tbody>
-</table></div>
+</div>
 <?php require __DIR__ . '/inc/alt.php';

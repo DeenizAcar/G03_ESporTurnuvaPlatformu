@@ -11,21 +11,22 @@ foreach ($takimlar as $t) {
 }
 $form = $duzenle ? 'takim_guncelle' : 'takim_ekle';
 ?>
-<div class="tablo"><table>
-    <thead><tr><th>Takım</th><th>Kısa ad</th><th>Şehir</th><th class="sayi">Kuruluş</th><th class="sayi">Oyuncu</th><th class="sayi">Bütçe</th><th></th></tr></thead>
-    <tbody>
+<div class="izgara">
     <?php foreach ($takimlar as $t): ?>
-        <tr>
-            <td><?= e($t['takim_adi']) ?></td><td><?= e($t['kisa_ad']) ?></td><td><?= e($t['sehir']) ?></td>
-            <td class="sayi"><?= $t['kurulus_yili'] ?></td><td class="sayi"><?= $t['oyuncu_sayisi'] ?></td>
-            <td class="sayi"><?= para($t['butce']) ?></td>
-            <td class="islemler"><a class="dugme ikincil" href="takimlar.php?duzenle=<?= $t['takim_id'] ?>#form">Düzenle</a>
-                <?= silDugmesi('takim_sil', 'takimlar.php', ['takim_id' => $t['takim_id']],
-                    "\"{$t['takim_adi']}\" takımı silinecek, {$t['oyuncu_sayisi']} oyuncusu serbest kalacak. Bu işlem geri alınamaz.") ?></td>
-        </tr>
+    <article class="takim-karti<?= $duzenle && $duzenle['takim_id'] == $t['takim_id'] ? ' secili-kart' : '' ?>" style="--r:<?= renk((int) $t['takim_id'] - 1) ?>">
+        <div class="takim-bas"><?= arma($t['takim_adi'], 'buyuk') ?>
+            <div><h3><?= e($t['takim_adi']) ?></h3><p><?= e($t['sehir']) ?>, <?= $t['kurulus_yili'] ?></p></div>
+        </div>
+        <dl class="kunye">
+            <div><dt>Oyuncu</dt><dd><?= $t['oyuncu_sayisi'] ?></dd></div>
+            <div><dt>Bütçe</dt><dd><?= para($t['butce']) ?></dd></div>
+        </dl>
+        <div class="eylem"><a class="dugme ikincil kucuk" href="takimlar.php?duzenle=<?= $t['takim_id'] ?>#form">Düzenle</a>
+            <?= silDugmesi('takim_sil', 'takimlar.php', ['takim_id' => $t['takim_id']],
+                "\"{$t['takim_adi']}\" takımı silinecek, {$t['oyuncu_sayisi']} oyuncusu serbest kalacak. Bu işlem geri alınamaz.") ?></div>
+    </article>
     <?php endforeach ?>
-    </tbody>
-</table></div>
+</div>
 
 <h2 id="form"><?= $duzenle ? 'Takımı düzenle: ' . e($duzenle['takim_adi']) : 'Yeni takım' ?></h2>
 <form method="post" action="islem.php" class="kart">
