@@ -156,7 +156,7 @@ Birincil anahtar, UNIQUE ve yabancı anahtar sütunlarında MySQL zaten index ol
 4. MySQL portu 3306 değilse `app/inc/ayar.php` içindeki portu değiştirin (MAMP Mac'te genelde 8889).
 5. Tarayıcıda `http://localhost/espor` adresini açın (MAMP Mac'te genelde `http://localhost:8888/espor`).
 
-Arayüz için PHP 8 gerekir.
+Arayüz için PHP 8 gerekir. Aynı adımlar XAMPP'ta da geçerlidir (port 3306).
 
 ## 9. Ekran görüntüleri
 
